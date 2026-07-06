@@ -1,0 +1,654 @@
+# PROMPT
+
+Crie um sistema web completo chamado **LifeQuest**, inspirado em aplicativos como Habitica, HabitNow e LifeUp. O objetivo é transformar a rotina do usuário em um jogo (gamificação), porém todo o sistema deve funcionar apenas no navegador, armazenando todos os dados no **LocalStorage**, sem utilizar banco de dados, backend ou APIs.
+
+## Tecnologias obrigatórias
+
+* HTML5
+* CSS3
+* JavaScript puro (Vanilla JS)
+* Sem frameworks (React, Vue, Angular etc.)
+* Código totalmente modularizado
+* Estrutura organizada em arquivos separados
+* Comentários explicando as principais funções
+* Interface totalmente responsiva
+
+Estrutura:
+
+/index.html
+
+/css
+style.css
+components.css
+animations.css
+themes.css
+
+/js
+app.js
+storage.js
+dashboard.js
+habits.js
+tasks.js
+calendar.js
+charts.js
+gamification.js
+settings.js
+utils.js
+
+/assets
+/icons
+/images
+
+---
+
+# Design
+
+Criar uma interface extremamente moderna.
+
+Inspirar-se em:
+
+* Discord
+* Notion
+* Habitica
+* Apple
+* Material Design
+* Glassmorphism
+
+Utilizar:
+
+* bordas arredondadas
+* sombras suaves
+* animações fluidas
+* transições suaves
+* efeitos hover
+* cartões modernos
+* barras de progresso animadas
+* ícones
+* emojis
+* modo claro e escuro
+
+Tudo deve parecer um aplicativo profissional.
+
+---
+
+# Tela Inicial (Dashboard)
+
+Ao abrir o site mostrar:
+
+Bom dia, Boa tarde ou Boa noite conforme o horário.
+
+Exibir:
+
+* Nome do usuário
+* Avatar
+* Nível
+* XP
+* Ouro
+* Sequência de dias (Streak)
+* Barra de XP
+* Título atual
+* Tempo usando o aplicativo
+
+Logo abaixo mostrar vários cartões:
+
+Hoje
+
+Tarefas concluídas
+
+Hábitos concluídos
+
+Missões
+
+Porcentagem do dia
+
+Meta diária
+
+Tempo estudado
+
+Tempo de leitura
+
+Treinos realizados
+
+Água ingerida
+
+Humor do dia
+
+Pontuação total
+
+---
+
+# Sistema de Hábitos
+
+Permitir criar hábitos personalizados.
+
+Cada hábito deve possuir:
+
+Nome
+
+Ícone
+
+Cor
+
+Categoria
+
+Descrição
+
+Meta diária
+
+Meta semanal
+
+Meta mensal
+
+Dias da semana
+
+Lembrete (visual)
+
+Repetição
+
+Prioridade
+
+XP recebido
+
+Moedas recebidas
+
+Penalidade por não concluir
+
+Ao concluir um hábito:
+
+Animar
+
+Mostrar XP ganho
+
+Mostrar moedas
+
+Atualizar estatísticas
+
+Atualizar gráficos
+
+Atualizar progresso
+
+Atualizar personagem
+
+---
+
+# Sistema de Tarefas
+
+Criar tarefas comuns.
+
+Cada tarefa deve conter:
+
+Título
+
+Descrição
+
+Categoria
+
+Data
+
+Hora
+
+Prioridade
+
+XP
+
+Moedas
+
+Status
+
+Concluída ou não
+
+Permitir:
+
+Editar
+
+Excluir
+
+Duplicar
+
+Pesquisar
+
+Filtrar
+
+Ordenar
+
+---
+
+# Sistema RPG
+
+Criar um personagem.
+
+O usuário ganha XP ao concluir atividades.
+
+Sistema de níveis.
+
+Quanto maior o nível:
+
+Mais XP necessário.
+
+Criar:
+
+Vida
+
+Energia
+
+Experiência
+
+Ouro
+
+Diamantes
+
+Ranking pessoal
+
+Conquistas
+
+Título
+
+Classes:
+
+Estudioso
+
+Guerreiro
+
+Monge
+
+Atleta
+
+Programador
+
+Leitor
+
+Cada classe altera apenas visualmente.
+
+---
+
+# Loja
+
+Criar uma loja usando apenas moedas virtuais.
+
+Itens:
+
+Avatares
+
+Temas
+
+Fundos
+
+Molduras
+
+Badges
+
+Pets
+
+Espadas
+
+Escudos
+
+Capas
+
+Tudo apenas visual.
+
+---
+
+# Sistema de Conquistas
+
+Criar mais de 100 conquistas automáticas.
+
+Exemplo:
+
+Primeira tarefa
+
+10 tarefas
+
+100 tarefas
+
+Primeiro treino
+
+30 dias consecutivos
+
+1000 XP
+
+Nível 10
+
+100 livros lidos
+
+50 horas estudadas
+
+100 hábitos concluídos
+
+Cada conquista possui:
+
+Nome
+
+Descrição
+
+Ícone
+
+Data
+
+Recompensa
+
+---
+
+# Calendário
+
+Criar calendário mensal.
+
+Mostrar:
+
+Dias produtivos
+
+Dias vazios
+
+Percentual
+
+Cores diferentes
+
+Clique no dia para visualizar tudo que foi feito.
+
+---
+
+# Estatísticas
+
+Criar gráficos usando Chart.js.
+
+Mostrar:
+
+Últimos 7 dias
+
+Últimos 30 dias
+
+Últimos 12 meses
+
+Gráficos de:
+
+Hábitos
+
+Tarefas
+
+XP
+
+Ouro
+
+Treinos
+
+Leitura
+
+Estudo
+
+Produtividade
+
+Humor
+
+Água
+
+Sequência
+
+Nível
+
+Categorias
+
+Mostrar também:
+
+Maior sequência
+
+Dia mais produtivo
+
+Melhor mês
+
+Média semanal
+
+Média mensal
+
+---
+
+# Missões
+
+Criar:
+
+Missões diárias
+
+Missões semanais
+
+Missões mensais
+
+Exemplo:
+
+Concluir 5 tarefas.
+
+Ler 20 páginas.
+
+Treinar.
+
+Estudar 2 horas.
+
+Ao completar:
+
+Dar XP
+
+Dar moedas
+
+Dar animação
+
+---
+
+# Sistema de Metas
+
+Permitir metas:
+
+Diárias
+
+Semanais
+
+Mensais
+
+Anuais
+
+Cada meta possui:
+
+Barra de progresso
+
+Porcentagem
+
+Dias restantes
+
+Previsão de conclusão
+
+---
+
+# Pomodoro
+
+Criar temporizador.
+
+25 minutos
+
+5 minutos
+
+15 minutos
+
+Tempos personalizáveis.
+
+Ao terminar:
+
+Som
+
+Notificação
+
+Registrar sessão.
+
+---
+
+# Registro Diário
+
+Criar diário.
+
+Salvar:
+
+Humor
+
+Notas
+
+Gratidão
+
+Reflexões
+
+Fotos (armazenadas em Base64 no LocalStorage)
+
+---
+
+# Perfil
+
+Mostrar:
+
+Avatar
+
+Nome
+
+Nível
+
+XP
+
+Estatísticas
+
+Conquistas
+
+Dias usando
+
+Tempo estudado
+
+Tempo lido
+
+Treinos
+
+Missões
+
+---
+
+# Configurações
+
+Permitir:
+
+Modo escuro
+
+Modo claro
+
+Idioma
+
+Importar dados
+
+Exportar JSON
+
+Resetar dados
+
+Backup
+
+Restaurar backup
+
+---
+
+# LocalStorage
+
+Criar um sistema organizado.
+
+Separar chaves.
+
+Exemplo:
+
+lifequest_user
+
+lifequest_tasks
+
+lifequest_habits
+
+lifequest_stats
+
+lifequest_calendar
+
+lifequest_settings
+
+lifequest_inventory
+
+lifequest_shop
+
+lifequest_achievements
+
+lifequest_profile
+
+Criar funções:
+
+save()
+
+load()
+
+update()
+
+delete()
+
+backup()
+
+restore()
+
+Nunca perder dados ao atualizar a página.
+
+---
+
+# Animações
+
+Adicionar:
+
+Fade
+
+Slide
+
+Bounce
+
+Confetes ao subir de nível
+
+Barra de XP animada
+
+Contadores animados
+
+Partículas
+
+Glow
+
+Hover
+
+Ripple
+
+Microinterações
+
+---
+
+# Responsividade
+
+Funcionar perfeitamente em:
+
+Desktop
+
+Notebook
+
+Tablet
+
+Celular
+
+---
+
+# Código
+
+Escrever código limpo.
+
+Utilizar boas práticas.
+
+Separar responsabilidades.
+
+Evitar repetição.
+
+Criar componentes reutilizáveis.
+
+Não deixar funções gigantes.
+
+---
+
+# Objetivo final
+
+O resultado deve parecer um aplicativo premium, moderno e altamente profissional, oferecendo uma experiência de gamificação completa para organização da vida pessoal. Todo o funcionamento deve ocorrer exclusivamente no navegador utilizando LocalStorage para persistência dos dados, sem necessidade de servidor ou banco de dados externo. O projeto deve estar pronto para uso e fácil de expandir com novos recursos futuramente.

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeQuest - Gamifique sua vida</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo">&#9876;&#65039;</div>
+      <h1 class="splash-title">LifeQuest</h1>
+      <p class="splash-subtitle">Gamifique sua vida</p>
+      <div class="splash-loader"><div class="loader-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- Setup Screen (first time) -->
+  <div id="setup-screen" class="setup-screen hidden">
+    <div class="setup-card">
+      <div class="setup-icon">&#127775;</div>
+      <h2>Bem-vindo ao LifeQuest!</h2>
+      <p>Configure seu perfil para começar a jornada.</p>
+      <div class="setup-form">
+        <div class="avatar-select">
+          <label>Escolha seu avatar</label>
+          <div class="avatar-options" id="avatar-options"></div>
+        </div>
+        <input type="text" id="setup-name" class="input" placeholder="Seu nome" maxlength="20">
+        <select id="setup-class" class="select">
+          <option value="estudioso">&#128218; Estudioso</option>
+          <option value="guerreiro">&#9876;&#65039; Guerreiro</option>
+          <option value="monge">&#129502; Monge</option>
+          <option value="atleta">&#127939; Atleta</option>
+          <option value="programador">&#128187; Programador</option>
+          <option value="leitor">&#128214; Leitor</option>
+        </select>
+        <button class="btn btn-primary btn-lg" id="btn-start">&#9889; Começar Jornada</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="app hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">&#9876;&#65039; LifeQuest</div>
+        <button class="sidebar-toggle" id="sidebar-toggle">&#9776;</button>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a class="nav-item active" data-page="dashboard" href="#dashboard">
+          <span class="nav-icon">&#127968;</span><span class="nav-text">Dashboard</span>
+        </a>
+        <a class="nav-item" data-page="habits" href="#habits">
+          <span class="nav-icon">&#128171;</span><span class="nav-text">H&#225;bitos</span>
+        </a>
+        <a class="nav-item" data-page="tasks" href="#tasks">
+          <span class="nav-icon">&#9745;</span><span class="nav-text">Tarefas</span>
+        </a>
+        <a class="nav-item" data-page="character" href="#character">
+          <span class="nav-icon">&#129489;</span><span class="nav-text">Personagem</span>
+        </a>
+        <a class="nav-item" data-page="shop" href="#shop">
+          <span class="nav-icon">&#127990;</span><span class="nav-text">Loja</span>
+        </a>
+        <a class="nav-item" data-page="achievements" href="#achievements">
+          <span class="nav-icon">&#127942;</span><span class="nav-text">Conquistas</span>
+        </a>
+        <a class="nav-item" data-page="calendar" href="#calendar">
+          <span class="nav-icon">&#128197;</span><span class="nav-text">Calend&#225;rio</span>
+        </a>
+        <a class="nav-item" data-page="stats" href="#stats">
+          <span class="nav-icon">&#128200;</span><span class="nav-text">Estat&#237;sticas</span>
+        </a>
+        <a class="nav-item" data-page="missions" href="#missions">
+          <span class="nav-icon">&#128640;</span><span class="nav-text">Miss&#245;es</span>
+        </a>
+        <a class="nav-item" data-page="goals" href="#goals">
+          <span class="nav-icon">&#127919;</span><span class="nav-text">Metas</span>
+        </a>
+        <a class="nav-item" data-page="pomodoro" href="#pomodoro">
+          <span class="nav-icon">&#9201;</span><span class="nav-text">Pomodoro</span>
+        </a>
+        <a class="nav-item" data-page="journal" href="#journal">
+          <span class="nav-icon">&#128221;</span><span class="nav-text">Di&#225;rio</span>
+        </a>
+        <a class="nav-item" data-page="profile" href="#profile">
+          <span class="nav-icon">&#128100;</span><span class="nav-text">Perfil</span>
+        </a>
+        <a class="nav-item" data-page="settings" href="#settings">
+          <span class="nav-icon">&#9881;</span><span class="nav-text">Configura&#231;&#245;es</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-mini" id="sidebar-user">
+          <div class="user-mini-avatar" id="sidebar-avatar"></div>
+          <div class="user-mini-info">
+            <span class="user-mini-name" id="sidebar-name"></span>
+            <span class="user-mini-level" id="sidebar-level"></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+      <!-- Top Bar -->
+      <header class="topbar" id="topbar">
+        <button class="mobile-menu-btn" id="mobile-menu-btn">&#9776;</button>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-actions">
+          <button class="topbar-btn" id="btn-notifications" title="Notifica&#231;&#245;es">&#128276;</button>
+          <button class="topbar-btn" id="btn-theme-toggle" title="Alternar tema">&#127769;</button>
+          <div class="topbar-user" id="topbar-user-info"></div>
+        </div>
+      </header>
+
+      <!-- Page Container -->
+      <div class="page-container" id="page-container">
+        <!-- Dashboard Page -->
+        <section class="page active" id="page-dashboard">
+          <div class="greeting-section">
+            <h1 class="greeting" id="greeting"></h1>
+            <p class="greeting-sub" id="greeting-sub"></p>
+          </div>
+          <div class="stats-grid" id="dashboard-stats"></div>
+          <div class="dashboard-row">
+            <div class="dashboard-card" id="dashboard-daily"></div>
+            <div class="dashboard-card" id="dashboard-progress"></div>
+          </div>
+        </section>
+
+        <!-- Habits Page -->
+        <section class="page" id="page-habits">
+          <div class="page-header">
+            <h2>&#128171; H&#225;bitos</h2>
+            <button class="btn btn-primary" id="btn-add-habit">+ Novo H&#225;bito</button>
+          </div>
+          <div class="habits-filters" id="habits-filters">
+            <input type="text" class="input search-input" id="habit-search" placeholder="Buscar h&#225;bito...">
+            <select class="select" id="habit-filter-category">
+              <option value="all">Todas categorias</option>
+              <option value="saude">Sa&#250;de</option>
+              <option value="estudo">Estudo</option>
+              <option value="exercicio">Exerc&#237;cio</option>
+              <option value="produtividade">Produtividade</option>
+              <option value="lazer">Lazer</option>
+              <option value="outros">Outros</option>
+            </select>
+            <select class="select" id="habit-filter-priority">
+              <option value="all">Todas prioridades</option>
+              <option value="alta">Alta</option>
+              <option value="media">M&#233;dia</option>
+              <option value="baixa">Baixa</option>
+            </select>
+          </div>
+          <div class="habits-list" id="habits-list"></div>
+        </section>
+
+        <!-- Tasks Page -->
+        <section class="page" id="page-tasks">
+          <div class="page-header">
+            <h2>&#9745; Tarefas</h2>
+            <button class="btn btn-primary" id="btn-add-task">+ Nova Tarefa</button>
+          </div>
+          <div class="tasks-filters" id="tasks-filters">
+            <input type="text" class="input search-input" id="task-search" placeholder="Buscar tarefa...">
+            <select class="select" id="task-filter-category">
+              <option value="all">Todas categorias</option>
+              <option value="trabalho">Trabalho</option>
+              <option value="estudo">Estudo</option>
+              <option value="casa">Casa</option>
+              <option value="pessoal">Pessoal</option>
+              <option value="outros">Outros</option>
+            </select>
+            <select class="select" id="task-filter-status">
+              <option value="all">Todos status</option>
+              <option value="pending">Pendentes</option>
+              <option value="done">Conclu&#237;das</option>
+            </select>
+            <select class="select" id="task-sort">
+              <option value="date">Ordenar por data</option>
+              <option value="priority">Ordenar por prioridade</option>
+              <option value="name">Ordenar por nome</option>
+            </select>
+          </div>
+          <div class="tasks-list" id="tasks-list"></div>
+        </section>
+
+        <!-- Character Page -->
+        <section class="page" id="page-character">
+          <div class="character-header">
+            <div class="character-avatar-large" id="char-avatar"></div>
+            <div class="character-info">
+              <h2 id="char-name"></h2>
+              <p class="character-class" id="char-class"></p>
+              <div class="character-title" id="char-title"></div>
+            </div>
+          </div>
+          <div class="character-bars" id="char-bars"></div>
+          <div class="character-stats" id="char-stats"></div>
+          <div class="character-equipment" id="char-equipment"></div>
+        </section>
+
+        <!-- Shop Page -->
+        <section class="page" id="page-shop">
+          <div class="page-header">
+            <h2>&#127990; Loja</h2>
+            <div class="shop-coins" id="shop-coins"></div>
+          </div>
+          <div class="shop-tabs" id="shop-tabs">
+            <button class="tab active" data-shop="avatars">Avatares</button>
+            <button class="tab" data-shop="themes">Temas</button>
+            <button class="tab" data-shop="frames">Molduras</button>
+            <button class="tab" data-shop="badges">Badges</button>
+            <button class="tab" data-shop="pets">Pets</button>
+            <button class="tab" data-shop="swords">Espadas</button>
+            <button class="tab" data-shop="shields">Escudos</button>
+            <button class="tab" data-shop="capes">Capas</button>
+          </div>
+          <div class="shop-grid" id="shop-grid"></div>
+        </section>
+
+        <!-- Achievements Page -->
+        <section class="page" id="page-achievements">
+          <div class="page-header">
+            <h2>&#127942; Conquistas</h2>
+            <div class="achievement-count" id="achievement-count"></div>
+          </div>
+          <div class="achievements-grid" id="achievements-grid"></div>
+        </section>
+
+        <!-- Calendar Page -->
+        <section class="page" id="page-calendar">
+          <div class="page-header">
+            <h2>&#128197; Calend&#225;rio</h2>
+          </div>
+          <div class="calendar-container" id="calendar-container">
+            <div class="calendar-nav">
+              <button class="btn btn-icon" id="cal-prev">&#10094;</button>
+              <h3 id="cal-month-year"></h3>
+              <button class="btn btn-icon" id="cal-next">&#10095;</button>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+            <div class="calendar-legend" id="calendar-legend"></div>
+          </div>
+          <div class="calendar-day-detail hidden" id="calendar-day-detail"></div>
+        </section>
+
+        <!-- Stats Page -->
+        <section class="page" id="page-stats">
+          <div class="page-header">
+            <h2>&#128200; Estat&#237;sticas</h2>
+            <div class="stats-period-tabs">
+              <button class="tab active" data-period="7d">7 dias</button>
+              <button class="tab" data-period="30d">30 dias</button>
+              <button class="tab" data-period="12m">12 meses</button>
+            </div>
+          </div>
+          <div class="stats-summary" id="stats-summary"></div>
+          <div class="charts-grid" id="charts-grid"></div>
+        </section>
+
+        <!-- Missions Page -->
+        <section class="page" id="page-missions">
+          <div class="page-header">
+            <h2>&#128640; Miss&#245;es</h2>
+          </div>
+          <div class="mission-tabs" id="mission-tabs">
+            <button class="tab active" data-mission="daily">Di&#225;rias</button>
+            <button class="tab" data-mission="weekly">Semanais</button>
+            <button class="tab" data-mission="monthly">Mensais</button>
+          </div>
+          <div class="missions-list" id="missions-list"></div>
+        </section>
+
+        <!-- Goals Page -->
+        <section class="page" id="page-goals">
+          <div class="page-header">
+            <h2>&#127919; Metas</h2>
+            <button class="btn btn-primary" id="btn-add-goal">+ Nova Meta</button>
+          </div>
+          <div class="goals-tabs" id="goals-tabs">
+            <button class="tab active" data-goal="daily">Di&#225;rias</button>
+            <button class="tab" data-goal="weekly">Semanais</button>
+            <button class="tab" data-goal="monthly">Mensais</button>
+            <button class="tab" data-goal="yearly">Anuais</button>
+          </div>
+          <div class="goals-list" id="goals-list"></div>
+        </section>
+
+        <!-- Pomodoro Page -->
+        <section class="page" id="page-pomodoro">
+          <div class="page-header">
+            <h2>&#9201; Pomodoro</h2>
+          </div>
+          <div class="pomodoro-container">
+            <div class="pomodoro-timer" id="pomodoro-timer">
+              <div class="timer-circle">
+                <svg class="timer-svg" viewBox="0 0 200 200">
+                  <circle class="timer-bg" cx="100" cy="100" r="90"></circle>
+                  <circle class="timer-progress" id="timer-progress" cx="100" cy="100" r="90"></circle>
+                </svg>
+                <div class="timer-display">
+                  <span class="timer-time" id="timer-time">25:00</span>
+                  <span class="timer-label" id="timer-label">Foco</span>
+                </div>
+              </div>
+            </div>
+            <div class="pomodoro-controls">
+              <button class="btn btn-primary btn-lg" id="pomodoro-start">&#9654; Iniciar</button>
+              <button class="btn btn-secondary" id="pomodoro-pause" disabled>&#10074;&#10074; Pausar</button>
+              <button class="btn btn-secondary" id="pomodoro-reset">&#8634; Resetar</button>
+            </div>
+            <div class="pomodoro-settings" id="pomodoro-settings">
+              <div class="pomodoro-setting">
+                <label>Foco (min)</label>
+                <input type="number" class="input input-sm" id="pomo-focus" value="25" min="1" max="120">
+              </div>
+              <div class="pomodoro-setting">
+                <label>Pausa curta (min)</label>
+                <input type="number" class="input input-sm" id="pomo-short" value="5" min="1" max="30">
+              </div>
+              <div class="pomodoro-setting">
+                <label>Pausa longa (min)</label>
+                <input type="number" class="input input-sm" id="pomo-long" value="15" min="1" max="60">
+              </div>
+            </div>
+            <div class="pomodoro-sessions" id="pomodoro-sessions">
+              <h3>Sess&#245;es de Hoje</h3>
+              <div class="sessions-count" id="sessions-count">0</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Journal Page -->
+        <section class="page" id="page-journal">
+          <div class="page-header">
+            <h2>&#128221; Di&#225;rio</h2>
+            <button class="btn btn-primary" id="btn-add-journal">+ Nova Entrada</button>
+          </div>
+          <div class="journal-list" id="journal-list"></div>
+        </section>
+
+        <!-- Profile Page -->
+        <section class="page" id="page-profile">
+          <div class="profile-header" id="profile-header"></div>
+          <div class="profile-stats" id="profile-stats"></div>
+          <div class="profile-achievements" id="profile-achievements"></div>
+        </section>
+
+        <!-- Settings Page -->
+        <section class="page" id="page-settings">
+          <div class="page-header">
+            <h2>&#9881; Configura&#231;&#245;es</h2>
+          </div>
+          <div class="settings-list" id="settings-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title"></h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
